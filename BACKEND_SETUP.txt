@@ -1,0 +1,47 @@
+SHOPSMART - JAVA BACKEND CONNECTION
+===================================
+
+This update connects the existing HTML/CSS/JavaScript frontend to the existing Java product catalogue.
+The pink-and-white website design and browser cart behaviour are preserved.
+
+WHAT IS CONNECTED
+- Java ProductCatalog.java is the source of product IDs, names, categories and prices.
+- ShopSmartApiServer.java exposes GET /api/products as JSON.
+- frontend/products.html fetches its product list from the Java backend.
+- frontend/index.html refreshes its featured product information from the Java backend.
+- The same Java server serves the frontend and API from one origin.
+- The backend reuses SearchProducts and SortProducts for optional API query parameters:
+    /api/products?search=shirt
+    /api/products?sort=price
+    /api/products?sort=name
+
+IMPORTANT LIMITATIONS
+- Cart, login, registration and demo orders still use the existing browser Local Storage flows.
+- This first connection does not add a database, secure authentication or real payment processing.
+- The Java console Main program remains available separately for the DSA menu. The web server is a separate Java entry point that reuses ProductCatalog, SearchProducts and SortProducts.
+
+RUN IN VS CODE (Windows PowerShell)
+1. Open C:\OnlineShopping in VS Code.
+2. Open Terminal > New Terminal. Confirm the terminal path is C:\OnlineShopping.
+3. Compile all Java source files:
+       javac *.java
+4. Start the web backend:
+       java ShopSmartApiServer
+5. Keep this terminal open.
+6. Open this address in Chrome or Edge:
+       http://localhost:8090
+
+TEST THE CONNECTION
+- Website: http://localhost:8090
+- Product catalogue API: http://localhost:8090/api/products
+- Health check: http://localhost:8090/api/health
+- Search API example: http://localhost:8090/api/products?search=shirt
+- Merge Sort API example: http://localhost:8090/api/products?sort=price
+
+TO RUN THE ORIGINAL JAVA DSA CONSOLE PROGRAM
+Open a second VS Code terminal in C:\OnlineShopping and run:
+       java Main
+The console program and web server can run in separate terminals.
+
+NOTE
+Use http://localhost:8090 for the website while testing the connection. Do not open the HTML file directly with file:// or Live Server on another port, because the API is served from this Java server.
